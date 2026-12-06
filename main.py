@@ -23,7 +23,6 @@ def pw_hash(password, salt=None):
   digest = hashlib.pbkdf2_hmac(
 
      "sha256", password.encode(), salt.encode(), 120000
-<PARSED TEXT FOR PAGE: 51 / 102>
   ).hex()
 
   return salt + "$" + digest
@@ -70,7 +69,6 @@ class App:
 
 
 
-<PARSED TEXT FOR PAGE: 52 / 102>
   self.user = None
 
   self.vol_id = None
@@ -116,7 +114,6 @@ def setup_styles(self):
   )
 
   style.configure(
-<PARSED TEXT FOR PAGE: 53 / 102>
     "TButton", background="#1769aa", foreground="#ffffff",
 
     padding=(12, 7), borderwidth=0,
@@ -162,7 +159,6 @@ style.configure(
 style.configure("TNotebook", background="#eef3f8", borderwidth=0)
 
 style.configure(
-<PARSED TEXT FOR PAGE: 54 / 102>
       "TNotebook.Tab", background="#d8e5f1", foreground="#17365d",
 
       padding=(15, 9), font=("Segoe UI", 9, "bold")
@@ -208,7 +204,6 @@ style.configure(
 def setup_db(self):
 
   self.con.executescript("""
-<PARSED TEXT FOR PAGE: 55 / 102>
 CREATE TABLE IF NOT EXISTS volunteers(
 
  id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -254,7 +249,6 @@ CREATE TABLE IF NOT EXISTS assignments(
  FOREIGN KEY(volunteer_id) REFERENCES volunteers(id),
 
  FOREIGN KEY(event_id) REFERENCES events(id)
-<PARSED TEXT FOR PAGE: 56 / 102>
 );
 
 CREATE TABLE IF NOT EXISTS attendance(
@@ -300,7 +294,6 @@ if not self.con.execute(
      )
 
 self.con.commit()
-<PARSED TEXT FOR PAGE: 57 / 102>
 def close(self):
 
   self.con.close()
@@ -344,7 +337,6 @@ def login_screen(self):
   tk.Frame(left, bg="#174d7a", height=12).pack(fill="x")
 
   tk.Label(
-<PARSED TEXT FOR PAGE: 58 / 102>
   left, text="   ", font=("Segoe UI", 65),
 
   bg="#dceeff", fg="#17365d"
@@ -391,7 +383,6 @@ def draw_scene(event=None):
 
 
 
-<PARSED TEXT FOR PAGE: 59 / 102>
 ground = h * .78
 
 canvas.create_rectangle(
@@ -437,7 +428,6 @@ for x, bh in buildings:
 for x in (w*.08, w*.91):
 
     canvas.create_rectangle(
-<PARSED TEXT FOR PAGE: 60 / 102>
       x-5, h*.52, x+5, ground,
 
       fill="#174d7a", outline=""
@@ -483,7 +473,6 @@ for x in (w*.28, w*.53, w*.77):
       x, h*.69, x+22, h*.75,
 
       fill="#17365d", width=7
-<PARSED TEXT FOR PAGE: 61 / 102>
      )
 
      canvas.create_line(
@@ -530,7 +519,6 @@ card = tk.Frame(
 
 
 
-<PARSED TEXT FOR PAGE: 62 / 102>
     right, bg="white", highlightbackground="#c5d7e7",
 
     highlightthickness=2
@@ -577,7 +565,6 @@ tk.Label(
 
 
 
-<PARSED TEXT FOR PAGE: 63 / 102>
     form, text="   ", font=("Segoe UI", 17),
 
     bg="white", fg="#104b7e"
@@ -623,7 +610,6 @@ self.password.grid(
 form.columnconfigure(1, weight=1)
 
 
-<PARSED TEXT FOR PAGE: 64 / 102>
 tk.Label(
 
     form, text="Login As:", font=("Segoe UI", 14, "bold"),
@@ -667,7 +653,6 @@ tk.Radiobutton(
     bg="white", activebackground="white"
 
 ).pack(side="left", padx=12)
-<PARSED TEXT FOR PAGE: 65 / 102>
 buttons = tk.Frame(form, bg="white")
 
 buttons.grid(
@@ -711,7 +696,6 @@ tk.Button(
     activebackground="#a81717", activeforeground="white",
 
 
-<PARSED TEXT FOR PAGE: 66 / 102>
      relief="flat", cursor="hand2"
 
   ).grid(row=0, column=1, sticky="ew", padx=4, ipady=11)
@@ -757,7 +741,6 @@ def login(self):
   password = self.password.get()
 
   selected_role = self.role_var.get()
-<PARSED TEXT FOR PAGE: 67 / 102>
   r = self.con.execute(
 
      "SELECT * FROM users WHERE username=?", (username,)
@@ -801,7 +784,6 @@ def login(self):
 # ---------------- VOLUNTEER REGISTRATION ----------------
 
 def register(self):
-<PARSED TEXT FOR PAGE: 68 / 102>
 win = tk.Toplevel(self.root)
 
 win.title("Volunteer Registration")
@@ -847,7 +829,6 @@ def save():
     if not all(v[k] for k in (
 
         "Full Name", "Email", "Username", "Password"
-<PARSED TEXT FOR PAGE: 69 / 102>
 )):
 
       messagebox.showwarning(
@@ -893,7 +874,6 @@ try:
               date.today().isoformat()
 
           )
-<PARSED TEXT FOR PAGE: 70 / 102>
     )
 
     self.con.execute(
@@ -939,7 +919,6 @@ try:
 ttk.Button(win, text="Register", command=save).grid(
 
   row=len(labels), column=0, columnspan=2, pady=10
-<PARSED TEXT FOR PAGE: 71 / 102>
   )
 
 
@@ -985,7 +964,6 @@ def dashboard(self):
       self.volunteer_tab()
 
       self.event_tab()
-<PARSED TEXT FOR PAGE: 72 / 102>
      self.assignment_tab()
 
      self.attendance_tab()
@@ -1031,7 +1009,6 @@ def logout(self):
   self.user = self.vol_id = None
 
   self.login_screen()
-<PARSED TEXT FOR PAGE: 73 / 102>
 def tab(self, title):
 
   frame = ttk.Frame(self.nb, padding=10)
@@ -1075,7 +1052,6 @@ def tree(self, parent, cols):
 def populate(self, tr, rows):
 
   tr.delete(*tr.get_children())
-<PARSED TEXT FOR PAGE: 74 / 102>
   for row in rows:
 
      tr.insert("", "end", values=tuple(row))
@@ -1121,7 +1097,6 @@ def form(self, parent, labels):
 def vals(self, entries):
 
   return {k: e.get().strip() for k, e in entries.items()}
-<PARSED TEXT FOR PAGE: 75 / 102>
 def selected(self, tr):
 
   selection = tr.selection()
@@ -1165,7 +1140,6 @@ def volunteer_tab(self):
   )
 
   b = ttk.Frame(t)
-<PARSED TEXT FOR PAGE: 76 / 102>
   b.pack(fill="x")
 
   for label, cmd in [
@@ -1212,7 +1186,6 @@ def refresh_vol(self):
 
 
 
-<PARSED TEXT FOR PAGE: 77 / 102>
 def add_vol(self):
 
   v = self.vals(self.ve)
@@ -1258,7 +1231,6 @@ def add_vol(self):
 def pick_vol(self, event=None):
 
   vid = self.selected(self.vtree)
-<PARSED TEXT FOR PAGE: 78 / 102>
   if not vid:
 
        return
@@ -1304,7 +1276,6 @@ def update_vol(self):
          """UPDATE volunteers
 
          SET name=?,email=?,phone=?,address=?,availability=?
-<PARSED TEXT FOR PAGE: 79 / 102>
            WHERE id=?""",
 
            (
@@ -1350,7 +1321,6 @@ def delete_vol(self):
   self.con.execute("DELETE FROM users WHERE volunteer_id=?", (vid,))
 
   self.con.execute(
-<PARSED TEXT FOR PAGE: 80 / 102>
       """DELETE FROM attendance WHERE assignment_id IN
 
       (SELECT id FROM assignments WHERE volunteer_id=?)""", (vid,)
@@ -1396,7 +1366,6 @@ def event_tab(self):
   b.pack(fill="x")
 
   for label, cmd in [
-<PARSED TEXT FOR PAGE: 81 / 102>
        ("Add Event", self.add_event),
 
        ("Update Selected", self.update_event),
@@ -1443,7 +1412,6 @@ def refresh_event(self):
 
 
 
-<PARSED TEXT FOR PAGE: 82 / 102>
 def add_event(self):
 
   v = self.vals(self.ee)
@@ -1489,7 +1457,6 @@ def add_event(self):
 def pick_event(self, event=None):
 
   eid = self.selected(self.etree)
-<PARSED TEXT FOR PAGE: 83 / 102>
   if not eid:
 
        return
@@ -1535,7 +1502,6 @@ def update_event(self):
   self.con.execute(
 
        """UPDATE events SET name=?,event_date=?,location=?,description=?
-<PARSED TEXT FOR PAGE: 84 / 102>
        WHERE id=?""",
 
        (
@@ -1581,7 +1547,6 @@ def delete_event(self):
        (SELECT id FROM assignments WHERE event_id=?)""", (eid,)
 
   )
-<PARSED TEXT FOR PAGE: 85 / 102>
   self.con.execute("DELETE FROM feedback WHERE event_id=?", (eid,))
 
   self.con.execute("DELETE FROM assignments WHERE event_id=?", (eid,))
@@ -1627,7 +1592,6 @@ def assignment_tab(self):
   self.echoice.grid(row=0, column=3, padx=5)
 
   ttk.Button(f, text="Assign", command=self.assign).grid(
-<PARSED TEXT FOR PAGE: 86 / 102>
       row=1, column=0, columnspan=4, pady=8
 
   )
@@ -1673,7 +1637,6 @@ def refresh_assign(self):
       self.vchoice.set("")
 
   if self.echoice.get() not in self.emap:
-<PARSED TEXT FOR PAGE: 87 / 102>
      self.echoice.set("")
 
   rows = self.con.execute(
@@ -1719,7 +1682,6 @@ def assign(self):
      self.con.commit()
 
      self.refresh_assign()
-<PARSED TEXT FOR PAGE: 88 / 102>
   except sqlite3.IntegrityError:
 
       messagebox.showerror(
@@ -1765,7 +1727,6 @@ def attendance_tab(self):
   self.attree = self.tree(
 
       t, ("id", "volunteer", "event", "date", "start", "end", "hours")
-<PARSED TEXT FOR PAGE: 89 / 102>
   )
 
   self.refresh_att()
@@ -1811,7 +1772,6 @@ def add_attendance(self):
   if not self.con.execute(
 
       "SELECT id FROM assignments WHERE id=?", (aid,)
-<PARSED TEXT FOR PAGE: 90 / 102>
   ).fetchone():
 
       messagebox.showerror("Not Found", "Assignment ID does not exist.")
@@ -1857,7 +1817,6 @@ def refresh_att(self):
       at.start_time,at.end_time,at.hours
 
       FROM attendance at
-<PARSED TEXT FOR PAGE: 91 / 102>
      JOIN assignments a ON a.id=at.assignment_id
 
      JOIN volunteers v ON v.id=a.volunteer_id
@@ -1903,7 +1862,6 @@ def report_tab(self):
   self.rt.pack(side="left", padx=5)
 
   ttk.Button(
-<PARSED TEXT FOR PAGE: 92 / 102>
       f, text="Generate", command=self.generate_report
 
   ).pack(side="left", padx=5)
@@ -1949,7 +1907,6 @@ def show_all_report(self):
       JOIN volunteers v ON v.id=a.volunteer_id
 
       JOIN events e ON e.id=a.event_id
-<PARSED TEXT FOR PAGE: 93 / 102>
        ORDER BY at.service_date DESC"""
 
   ).fetchall()
@@ -1995,7 +1952,6 @@ def generate_report(self):
        JOIN events e ON e.id=x.event_id
 
        WHERE at.service_date BETWEEN ? AND ?
-<PARSED TEXT FOR PAGE: 94 / 102>
      ORDER BY at.service_date""", (a, b)
 
   ).fetchall()
@@ -2042,7 +1998,6 @@ def feedback_tab(self):
 
 
 
-<PARSED TEXT FOR PAGE: 95 / 102>
   ttk.Label(f, text="Event ID").grid(row=0, column=2, padx=5)
 
   self.fevent = ttk.Entry(f, width=10)
@@ -2088,7 +2043,6 @@ def submit_feedback(self):
       )
 
       eid = int(self.fevent.get())
-<PARSED TEXT FOR PAGE: 96 / 102>
      comment = self.fcomment.get().strip()
 
      if not comment:
@@ -2134,7 +2088,6 @@ def refresh_feedback(self):
   JOIN events e ON e.id=f.event_id"""
 
   params = ()
-<PARSED TEXT FOR PAGE: 97 / 102>
   if self.user["role"] == "volunteer":
 
      sql += " WHERE f.volunteer_id=?"
@@ -2180,7 +2133,6 @@ def profile_tab(self):
           ("Email", "email"), ("Phone", "phone"),
 
           ("Address", "address"), ("Availability", "availability"),
-<PARSED TEXT FOR PAGE: 98 / 102>
            ("Joining Date", "joined")
 
       ]:
@@ -2226,7 +2178,6 @@ def my_events_tab(self):
   rows = self.con.execute(
 
       """SELECT e.id,e.name,e.event_date,e.location,a.status
-<PARSED TEXT FOR PAGE: 99 / 102>
       FROM assignments a JOIN events e ON e.id=a.event_id
 
       WHERE a.volunteer_id=? ORDER BY e.event_date""",
@@ -2272,7 +2223,6 @@ def my_history_tab(self):
       WHERE a.volunteer_id=? ORDER BY at.service_date DESC""",
 
       (self.vol_id,)
-<PARSED TEXT FOR PAGE: 100 / 102>
     ).fetchall()
 
     self.populate(tr, rows)
